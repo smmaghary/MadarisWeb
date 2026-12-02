@@ -1,0 +1,82 @@
+/* Tableau de la vue Appro
+   (port des styles de `Archives/src - v0/views/appro.html` du v4.2) */
+
+.appro-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  table-layout: fixed;
+}
+
+.appro-table th,
+.appro-table td {
+  border: 1px solid #cccccc;
+  text-align: left;
+  padding: 8px;
+}
+
+.appro-table th {
+  background-color: #f2f2f2;
+}
+
+.appro-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.appro-table th:first-child,
+.appro-table td:first-child {
+  width: 76px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.appro-table th:nth-child(2),
+.appro-table td:nth-child(2),
+.appro-table th:nth-child(4),
+.appro-table td:nth-child(4),
+.appro-table th:nth-child(5),
+.appro-table td:nth-child(5),
+.appro-table th:nth-child(6),
+.appro-table td:nth-child(6),
+.appro-table th:nth-child(7),
+.appro-table td:nth-child(7) {
+  width: 90px;
+}
+
+.appro-table th:nth-child(8),
+.appro-table td:nth-child(8),
+.appro-table th:nth-child(9),
+.appro-table td:nth-child(9),
+.appro-table th:nth-child(10),
+.appro-table td:nth-child(10) {
+  width: 40px;
+}
+
+.appro-table td input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.appro-table td img {
+  vertical-align: middle;
+  width: auto;
+  height: 60px;
+}
+
+.appro-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.appro-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 10px;
+}

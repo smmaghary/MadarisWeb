@@ -4,6 +4,10 @@ import express from "express";
 
 const app = express();
 
+// Madaris : routage sensible à la casse. La page React `/appro` et l'API `/Appro`
+// (URL du v4.2) doivent pouvoir coexister quand Express sert le client compilé.
+app.set("case sensitive routing", true);
+
 // Configure it
 
 /* ************************************************************************* */
@@ -50,12 +54,9 @@ app.use(
 // 3. `express.text()`: Parses requests with raw text data.
 // 4. `express.raw()`: Parses requests with raw binary data.
 
-// Uncomment one or more of these options depending on the format of the data sent by your client:
-
-// app.use(express.json());
-// app.use(express.urlencoded());
-// app.use(express.text());
-// app.use(express.raw());
+// Madaris : JSON uniquement (comme le `express.json()` du v4.2). Le multipart
+// (`POST /upload-photo`) est traité par multer dans le routeur.
+app.use(express.json());
 
 /* ************************************************************************* */
 
@@ -77,6 +78,21 @@ app.use(router);
 
 import fs from "node:fs";
 import path from "node:path";
+
+// Madaris : images produits servies sous /ImagesRIMSoft (dossier hors dépôt).
+// Équivalent de `app.use('/ImagesRIMSoft', express.static(imagesPath))` du v4.2.
+
+import { IMAGES_DIRECTORY } from "./lib/config";
+
+if (fs.existsSync(IMAGES_DIRECTORY)) {
+  app.use("/ImagesRIMSoft", express.static(IMAGES_DIRECTORY));
+} else {
+  console.warn(
+    "Warning:",
+    `images folder not found (${IMAGES_DIRECTORY}).`,
+    "Set MADARIS_IMAGES_DIR in server/.env to serve /ImagesRIMSoft.",
+  );
+}
 
 // Serve server resources
 

@@ -1,0 +1,47 @@
+/* Écran Appro (port des styles inline de la vue historique `appro.html`) */
+
+.appro-page {
+  font-family: sans-serif;
+  padding: 10px;
+}
+
+.appro-search {
+  margin-bottom: 20px;
+}
+
+.appro-search form {
+  display: flex;
+  align-items: center;
+}
+
+.appro-search select,
+.appro-search input,
+.appro-search button {
+  padding: 6px;
+  font-size: 14px;
+}
+
+.appro-search select {
+  margin-right: 5px;
+}
+
+.appro-search input {
+  margin-right: 5px;
+}
+
+.appro-search label,
+.appro-search .appro-page-label {
+  margin: 0 5px;
+}
+
+.appro-title-main {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.appro-title-data {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0 0 10px;
+}

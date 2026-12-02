@@ -1,0 +1,142 @@
+/* Tableau des produits
+   (port de `public/css/consu0.css` + `carousel.css` du v4.2) */
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  table-layout: auto;
+}
+
+.product-table th,
+.product-table td {
+  border: 1px solid #cccccc;
+  padding: 6px;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.product-table th {
+  background-color: #f2f2f2;
+}
+
+.product-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.product-image {
+  width: 60px;
+  height: auto;
+  cursor: pointer;
+}
+
+.product-image-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Masquage des colonnes de saisie (injectColumnCSS du v4.2) */
+.product-table.hide-col-DdeStk0 thead th:nth-child(12),
+.product-table.hide-col-DdeStk0 tbody td[data-col="DdeStk0"] {
+  display: none;
+}
+
+.product-table.hide-col-NStk0 thead th:nth-child(13),
+.product-table.hide-col-NStk0 tbody td[data-col="NStk0"] {
+  display: none;
+}
+
+.product-table.hide-col-ApproStk0 thead th:nth-child(14),
+.product-table.hide-col-ApproStk0 tbody td[data-col="ApproStk0"] {
+  display: none;
+}
+
+.product-table.hide-col-RestDdeStk0 thead th:nth-child(15),
+.product-table.hide-col-RestDdeStk0 tbody td[data-col="RestDdeStk0"] {
+  display: none;
+}
+
+.product-table.hide-col-NStk1 thead th:nth-child(16),
+.product-table.hide-col-NStk1 tbody td[data-col="NStk1"] {
+  display: none;
+}
+
+.product-table.hide-col-NCasier thead th:nth-child(17),
+.product-table.hide-col-NCasier tbody td[data-col="NCasier"] {
+  display: none;
+}
+
+.product-table.hide-col-DdeStk1 thead th:nth-child(18),
+.product-table.hide-col-DdeStk1 tbody td[data-col="DdeStk1"] {
+  display: none;
+}
+
+.product-table.hide-col-QteFact thead th:nth-child(19),
+.product-table.hide-col-QteFact tbody td[data-col="QteFact"] {
+  display: none;
+}
+
+/* Mise en évidence de la colonne NStk0 */
+.product-table.style-col-NStk0 thead th:nth-child(13),
+.product-table.style-col-NStk0 tbody td[data-col="NStk0"] {
+  color: red;
+  font-weight: bold;
+}
+
+/* En-têtes triables */
+.product-table th.sortable {
+  cursor: pointer;
+  position: relative;
+  padding-right: 20px;
+}
+
+.product-table th.sortable::before,
+.product-table th.sortable::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  opacity: 0.4;
+}
+
+.product-table th.sortable::before {
+  border-bottom: 5px solid #333;
+  top: 50%;
+  margin-top: -10px;
+}
+
+.product-table th.sortable::after {
+  border-top: 5px solid #333;
+  top: 50%;
+  margin-top: 2px;
+}
+
+.product-table th.sortable.asc::before {
+  opacity: 1;
+}
+
+.product-table th.sortable.desc::after {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .product-table th {
+    font-size: 10px;
+  }
+
+  .product-table td:nth-child(4),
+  .product-table th:nth-child(4) {
+    min-width: 70px;
+  }
+
+  .product-table td:nth-child(2) img {
+    max-width: 80px;
+    height: auto;
+    width: 60px;
+  }
+}

@@ -1,0 +1,23 @@
+/* Styles propres aux écrans produits (tableau et carousel) */
+
+.page-container {
+  max-width: 1300px;
+  margin: 0;
+  padding: 10px;
+}
+
+.stock-heading {
+  text-align: center;
+}
+
+.stock-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.status-error {
+  color: #b21f1f;
+  font-weight: bold;
+  text-align: center;
+}

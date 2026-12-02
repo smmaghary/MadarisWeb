@@ -1,0 +1,43 @@
+/* Styles de base de l'application Madaris
+   (port de `public/css/consu0.css` du v4.2 : le socle typographique) */
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  font-size: 12px;
+  color: #000;
+  background-color: #fff;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.column-toggle input[type="checkbox"] {
+  width: 8px;
+  margin: 0;
+}
+
+.column-toggle label {
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 10px;
+  }
+}

@@ -1,47 +1,44 @@
-// Load environment variables from .env file
-import "dotenv/config";
-
 import fs from "node:fs";
+import path from "node:path";
 
-import databaseClient from "../database/client";
+import { CERTIFICATES_DIRECTORY } from "../src/lib/certs";
+import {
+  BACKEND_URL,
+  BASE_4D_URL,
+  IMAGES_DIRECTORY,
+  PHOTOS_DIRECTORY,
+  REPORTS_DIRECTORY,
+} from "../src/lib/config";
 
-import type { Rows } from "../database/client";
+// Vérifications de « bonne installation » adaptées à l'application Madaris :
+// les données viennent du serveur 4D, la base MySQL du template n'est pas requise.
 
-// Close the database connection after all tests have run
-afterAll((done) => {
-  databaseClient.end().then(done);
-});
-
-// Test suite for environment installation
 describe("Installation", () => {
-  // Test: Check if the .env file exists
-  test("You have created /server/.env", async () => {
-    expect(fs.existsSync(`${__dirname}/../.env`)).toBe(true);
-  });
-
-  // Test: Check if the .env.sample file exists
-  test("You have retained /server/.env.sample", async () => {
+  test("You have retained /server/.env.sample", () => {
     expect(fs.existsSync(`${__dirname}/../.env.sample`)).toBe(true);
   });
 
-  // Test: Check if the .env file is properly filled with valid database connection information
-  test("You have filled /server/.env with valid information to connect to your database", async () => {
-    expect.assertions(0);
+  test("le modèle d'environnement documente les variables Madaris", () => {
+    const sample = fs.readFileSync(`${__dirname}/../.env.sample`, "utf-8");
 
-    try {
-      // Check if the connection is successful
-      await databaseClient.getConnection();
-    } catch (error) {
-      expect(error).toBeDefined();
-    }
+    expect(sample).toContain("MADARIS_BACKEND_URL");
+    expect(sample).toContain("MADARIS_BASE_4D_URL");
+    expect(sample).toContain("MADARIS_IMAGES_DIR");
   });
 
-  // Test: Check if the database migration scripts have been executed
-  test("You have executed the db:migrate scripts", async () => {
-    // Query the 'item' table to check if any data has been inserted
-    const [rows] = await databaseClient.query<Rows>("select * from item");
+  test("les URL du serveur 4D sont résolues", () => {
+    expect(BACKEND_URL).toMatch(/^https?:\/\//);
+    expect(BASE_4D_URL.startsWith(BACKEND_URL)).toBe(true);
+  });
 
-    // Expecting rows to be returned, indicating successful migration
-    expect(rows.length).toBeGreaterThanOrEqual(0);
+  test("les dossiers de travail sont des chemins absolus", () => {
+    for (const directory of [
+      IMAGES_DIRECTORY,
+      REPORTS_DIRECTORY,
+      PHOTOS_DIRECTORY,
+      CERTIFICATES_DIRECTORY,
+    ]) {
+      expect(path.isAbsolute(directory)).toBe(true);
+    }
   });
 });

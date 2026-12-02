@@ -1,0 +1,25 @@
+/* Champs de saisie des colonnes de stock
+   (styles inline de `generateTableRowsConsu0.mjs` / `carousel.js` du v4.2) */
+
+.stock-input {
+  width: 50px;
+  max-width: 50px;
+  color: red;
+  font-weight: bold;
+}
+
+.stock-input-right {
+  text-align: right;
+}
+
+.stock-input-hidden {
+  display: none;
+}
+
+.carousel-stock-input {
+  width: 80px;
+  margin: 0 auto;
+  text-align: center;
+  color: red;
+  font-weight: bold;
+}

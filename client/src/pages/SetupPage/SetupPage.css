@@ -1,0 +1,84 @@
+/* Écran de démarrage MADARIS
+   (port des styles inline de `src/views/index.html` du v4.2) */
+
+.startup-modal {
+  display: block;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.startup-modal-content {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 400px;
+}
+
+.startup-modal-content h2 {
+  text-align: center;
+}
+
+.startup-modal-content .form-group {
+  margin-bottom: 15px;
+}
+
+.startup-modal-content .form-group label,
+.startup-modal-content .form-group .form-label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.startup-modal-content .form-group input,
+.startup-modal-content .form-group select {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.startup-modal-content .form-group button {
+  width: 100%;
+  padding: 10px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.view-selector-container {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+}
+
+.view-selector-container input[type="radio"] {
+  display: none;
+}
+
+.view-selector-container label {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.view-selector-container input[type="radio"]:checked + label {
+  border-color: #4caf50;
+}
+
+.view-selector-container img {
+  width: 150px;
+  height: 100px;
+}
+
+.startup-type-image {
+  width: 105px;
+  height: 70px;
+}

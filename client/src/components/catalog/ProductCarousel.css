@@ -1,0 +1,106 @@
+/* Vue carousel des produits
+   (port de `public/css/carousel.css` du v4.2) */
+
+.carousel-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 5px;
+  padding: 2px;
+}
+
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  padding: 20px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-item {
+  scroll-snap-align: start;
+  min-width: 300px;
+  background: white;
+  border-radius: 10px;
+  padding: 3px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  flex: 0 0 auto;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.carousel-item .product-image-button {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.product-info {
+  text-align: center;
+}
+
+.product-info h4 {
+  margin: 5px 0;
+  color: #333;
+}
+
+.product-info p {
+  margin: 3px 0;
+  color: #666;
+}
+
+.product-inputs {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.product-inputs input {
+  width: 80px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.carousel-prev,
+.carousel-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 18px;
+  z-index: 10;
+}
+
+.carousel-prev {
+  left: 10px;
+}
+
+.carousel-next {
+  right: 10px;
+}
+
+.carousel-prev:hover,
+.carousel-next:hover {
+  background: #0056b3;
+}
+
+.carousel-empty {
+  color: orange;
+}

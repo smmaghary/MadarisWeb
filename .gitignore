@@ -1,5 +1,7 @@
 .yarn
 node_modules
+npm-cache
+certs
 .DS_Store
 .idea
 .vscode

@@ -63,6 +63,72 @@ Il est pré-configuré avec un ensemble d'outils pour aider les étudiants à pr
     - [Logs](#logs)
     - [Contribution](#contribution)
 
+## Application Madaris
+
+Ce monorepo contient l'application de gestion de stocks **Madaris**, conversion React de
+l'application `MadarisWEB-v4.2` (Express + vues HTML + `public/js`). Le détail de la
+correspondance écran par écran se trouve dans [`docs/MIGRATION-v4.2-vers-v4.3.md`](docs/MIGRATION-v4.2-vers-v4.3.md).
+
+### Écrans (client)
+
+| URL | Écran |
+|---|---|
+| `/` (alias `/menu`) | Modale de démarrage : type de stock S0/S1, vue, action métier |
+| `/liste` (alias `/consu0`) | Tableau de saisie des stocks (19 colonnes, tri, colonnes masquables, sélection) |
+| `/carousel` | Même données présentées en cartes |
+| `/appro` | Approvisionnement du stock 1 |
+| `/photos` (alias `/photoProduit.html`) | MADARIS-PHOTOS : prise de vue, recadrage, envoi |
+
+### Source de données
+
+Les données proviennent du **serveur 4D** (API `4DCGI`), relayé par Express : aucune base MySQL
+n'est nécessaire au fonctionnement de l'application. Variables à définir dans `server/.env`
+(voir `server/.env.sample`) :
+
+```plaintext
+APP_PORT=3310
+MADARIS_BACKEND_URL=http://192.168.1.15:8090
+MADARIS_BASE_4D_URL=http://192.168.1.15:8090/4DCGI
+# facultatif : dossiers hors dépôt
+# MADARIS_IMAGES_DIR=C:/RIMSoft-MADARIS-2018-Client/ImagesRIMSoft
+# MADARIS_REPORTS_DIR=   (par défaut <projet>/../Rapports)
+# MADARIS_PHOTOS_DIR=    (par défaut <projet>/../photoProduits)
+```
+
+En développement, `npm run dev` lance Vite sur `http://localhost:3000` et Express sur
+`http://localhost:3310` ; Vite relaie les chemins `/consu0`, `/Appro`, `/upload-photo`,
+`/rapport`, `/synthese`, `/depots`, `/ListeLibre` et `/ImagesRIMSoft` vers Express
+(`client/vite.config.ts`). En production, le client compilé est servi par Express.
+
+### HTTPS et caméra (MADARIS-PHOTOS)
+
+Comme en v4.2, le serveur passe en **HTTPS** dès que des certificats auto-signés sont présents.
+C'est nécessaire pour utiliser la caméra depuis une autre machine du réseau : `navigator.mediaDevices`
+n'existe qu'en contexte sécurisé (HTTPS, ou HTTP sur `localhost` seulement).
+
+```bash
+npm run certs --workspace=server   # génère certs/selfsigned.key et certs/selfsigned.crt (gitignored)
+npm run dev                        # Express et Vite passent alors en HTTPS
+```
+
+Sans certificats, l'application démarre en HTTP (la caméra reste utilisable sur `localhost`).
+Le dossier des certificats est surchargeable avec `MADARIS_CERTS_DIR`.
+
+### API (serveur)
+
+| Méthode | Chemin | Rôle |
+|---|---|---|
+| GET | `/consu0[/:filter]?page=&searchType=&searchValue=` | Catalogue : `{ title, products }` |
+| GET | `/consu0/api/listeRayons` \| `listeFamilles?rayon=` \| `listeSousFamilles?rayon=&famille=` | Listes en cascade |
+| GET | `/Appro[/:search]?page=` | Appro : `{ title, articles }` |
+| POST | `/Appro/save-report` | Écrit `<clé>.txt` dans le dossier des rapports |
+| POST | `/upload-photo` | Réception d'une photo (champ `photo`) |
+| GET | `/rapport/:data`, `/synthese/:data`, `/depots`, `/ListeLibre/:data` | Relais 4D (héritage v4.2) |
+
+Les saisies de l'utilisateur sont conservées dans `localStorage` avec les **clés et formats du v4.2**
+(`DdeStk0`, `NStk0`, `NCasier`, `checkedItems`, `column-<champ>`, `selectedAction`, `visibilityConfig`) :
+les données déjà saisies avant la migration sont reprises telles quelles.
+
 ## Installation & Utilisation
 
 1. Installez le plugin **Biome** dans VSCode et configurez-le.

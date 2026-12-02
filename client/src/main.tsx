@@ -1,67 +1,70 @@
-// Import necessary modules from React and React Router
+// Import des modules React et React Router
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { RouterProvider, createBrowserRouter } from "react-router";
+
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Navigate, RouterProvider, createBrowserRouter } from "react-router";
+
+// État global (Contexts) et cache de requêtes
+import { SelectionProvider } from "./contexts/SelectionContext";
+import { SettingsProvider } from "./contexts/SettingsContext";
+import { SynthesisProvider } from "./contexts/SynthesisContext";
+import queryClient from "./lib/queryClient";
+
+// Styles de base
+import "./styles/global.css";
 
 /* ************************************************************************* */
 
-// Import the main app component
-import App from "./App";
-
-// Import additional components for new routes
-// Try creating these components in the "pages" folder
-
-// import About from "./pages/About";
-// import Contact from "./pages/Contact";
+// Gabarit + écrans de l'application Madaris
+import RootLayout from "./components/layout/RootLayout";
+import ApproPage from "./pages/ApproPage/ApproPage";
+import PhotoCapturePage from "./pages/PhotoCapturePage/PhotoCapturePage";
+import ProductsCarouselPage from "./pages/ProductsCarouselPage/ProductsCarouselPage";
+import ProductsListPage from "./pages/ProductsListPage/ProductsListPage";
+import SetupPage from "./pages/SetupPage/SetupPage";
 
 /* ************************************************************************* */
 
-// Create router configuration with routes
-// You can add more routes as you build out your app!
+// Routing centralisé (méthodologie du monorepo).
+// Les URL des vues du v4.2 sont conservées en tant qu'alias.
 const router = createBrowserRouter([
   {
-    path: "/", // The root path
-    element: <App />, // Renders the App component for the home page
+    path: "/",
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <SetupPage /> },
+      { path: "menu", element: <SetupPage /> },
+      { path: "liste", element: <ProductsListPage /> },
+      { path: "carousel", element: <ProductsCarouselPage /> },
+      // (`/consu0` reste l'URL de l'API : la vue tableau est servie sur `/liste`,
+      //  comme la route `/liste` du v4.2)
+      { path: "appro", element: <ApproPage /> },
+      { path: "photos", element: <PhotoCapturePage /> },
+      { path: "photoProduit.html", element: <PhotoCapturePage /> },
+      { path: "*", element: <Navigate to="/" replace /> },
+    ],
   },
-  // Try adding a new route! For example, "/about" with an About component
 ]);
 
 /* ************************************************************************* */
 
-// Find the root element in the HTML document
 const rootElement = document.getElementById("root");
+
 if (rootElement == null) {
   throw new Error(`Your HTML Document should contain a <div id="root"></div>`);
 }
 
-// Render the app inside the root element
 createRoot(rootElement).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <QueryClientProvider client={queryClient}>
+      <SettingsProvider>
+        <SynthesisProvider>
+          <SelectionProvider>
+            <RouterProvider router={router} />
+          </SelectionProvider>
+        </SynthesisProvider>
+      </SettingsProvider>
+    </QueryClientProvider>
   </StrictMode>,
 );
-
-/**
- * Helpful Notes:
- *
- * 1. Adding More Routes:
- *    To add more pages to your app, first create a new component (e.g., About.tsx).
- *    Then, import that component above like this:
- *
- *    import About from "./pages/About";
- *
- *    Add a new route to the router:
- *
- *      {
- *        path: "/about",
- *        element: <About />,  // Renders the About component
- *      }
- *
- * 2. Try Nested Routes:
- *    For more complex applications, you can nest routes. This lets you have sub-pages within a main page.
- *    Documentation: https://reactrouter.com/en/main/start/tutorial#nested-routes
- *
- * 3. Experiment with Dynamic Routes:
- *    You can create routes that take parameters (e.g., /users/:id).
- *    Documentation: https://reactrouter.com/en/main/start/tutorial#url-params-in-loaders
- */

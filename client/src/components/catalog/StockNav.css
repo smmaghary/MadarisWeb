@@ -1,0 +1,80 @@
+/* Barre de navigation + formulaire de recherche
+   (port de `injectStockNavAndSearch()` et de `.nav` / `.search-container`
+   dans public/css/consu0.css du v4.2) */
+
+.search-container {
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.search-container form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-container select,
+.search-container input,
+.search-container button {
+  padding: 6px;
+  font-size: 14px;
+}
+
+.search-container input {
+  flex: 1;
+  min-width: 120px;
+}
+
+.nav {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 5px;
+  margin-bottom: 10px;
+  background-color: #ecb78c;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.nav .action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.menu-group {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.search-page-label {
+  margin: 0 3px;
+}
+
+@media (max-width: 768px) {
+  .search-container form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .search-container select {
+    width: 80px;
+    min-width: 60px;
+  }
+
+  .search-container input {
+    width: 30px;
+    flex-grow: 1;
+    min-width: 20px;
+  }
+
+  .search-container button[type="submit"] {
+    width: auto;
+  }
+}
